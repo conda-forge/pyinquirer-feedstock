@@ -1,18 +1,18 @@
 {% set name = "PyInquirer" %}
-{% set version = "1.0.3" %}
+{% set version = "1.0.4" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: c9a92d68d7727fbd886a7908c08fd9e9773e5dc211bf5cbf836ba90d366dee51
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name | lower }}-{{ version }}.tar.gz
+  sha256: e24bd990c48451f7ed91c34775ea584996bb712855baf4264ae018a95cb38bb1
 
 
 build:
   noarch: python
-  number: 1
+  number: 0
   script: {{ PYTHON }} -m pip install . -vv
 
 requirements:
@@ -22,10 +22,8 @@ requirements:
     - pip
   run:
     - python >={{ python_min }}
-    # prompt_tookin ==1.0.14 likely too tight a pin and is causing problem downstream
-    - prompt_toolkit >=1.0.14,<2.0.0
+    - prompt_toolkit >=3.0.0,<4.0.0
     - Pygments >=2.2.0
-    - regex >=2016.11.21
 
 test:
   imports:
@@ -33,9 +31,8 @@ test:
   requires:
     - pip
     - python {{ python_min }}
-  # Remove pip check in order to loosen prompt_toolkit pin  
-  # commands:
-    # - pip check
+  commands:
+    - pip check
 
 about:
   home: https://github.com/CITGuru/PyInquirer
