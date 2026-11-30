@@ -22,8 +22,8 @@ requirements:
     - pip
   run:
     - python >={{ python_min }}
-    # prompt_tookin ==1.0.14 likely too tight a pin and is causing problem downstream
-    - prompt_toolkit >=1.0.14,<2.0.0
+    # prompt_tookin ==1.0.14 likely too tight a pin and is causing problem downstream; prompt_toolkid <2 isn't supporting python>3.10
+    - prompt_toolkit >=1.0.14
     - Pygments >=2.2.0
     - regex >=2016.11.21
 
